@@ -1,0 +1,18 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: clientes
+              uri: lb://clientes
+              predicates:
+                - Path=/api/v1/instituto/clientes/**
+            - id: personal
+              uri: lb://personal
+              predicates:
+                - Path=/api/v1/instituto/personal/**
+            - id: gimnasio
+              uri: lb://gimnasio
+              predicates:
+                - Path=/api/v1/instituto/gimnasio/**
